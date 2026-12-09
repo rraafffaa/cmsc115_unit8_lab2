@@ -19,17 +19,24 @@
 - **Commit message used:** Iteration 2: largest value implementation
 
 ## Iteration 3
-- **Final behavior of the program:**
-- **What was fixed:**
-- **What you learned:**
-- **Commit message used:**
+- **Final behavior of the program:** `findResult` returns the largest integer in the array. It works for positive numbers, negative numbers, a single element, and duplicate maximums. If the array is empty, it returns `Integer.MIN_VALUE` instead of crashing. All 6 JUnit tests pass.
+- **What was fixed:** Added a check at the start of the method: `if (values.length == 0) return Integer.MIN_VALUE;`. This runs before `values[0]` is accessed, so the empty array no longer causes an `ArrayIndexOutOfBoundsException`.
+- **What you learned:** AI only solves the problem you actually describe. Each time the prompt got more specific (what to compute, then how to handle the empty case), the code got closer to correct. Edge cases like empty arrays have to be stated explicitly or caught by tests.
+- **Commit message used:** Iteration 3: final version passing all tests
 
 ## Final Reflection
 1. How did writing a vague prompt versus a specific prompt affect the AI-generated code?
 
+   The vague prompt only gave a method name, so the AI guessed and wrote a sum instead of finding the largest value, and only 1 of 6 tests passed. The specific prompt ("return the largest integer") produced the right logic and 5 of 6 tests passed. Adding the empty-array requirement in the third prompt fixed the last test. The more precise the prompt, the more useful the code.
+
 2. How did the JUnit tests help you judge whether the AI code was correct?
+
+   The tests defined what "correct" meant before any code was written. Instead of judging the AI code by how it looked, I could run the tests and see exactly which inputs failed and what values were expected. The failure messages, like "expected: <9> but was: <21>" and the `ArrayIndexOutOfBoundsException`, pointed directly to what needed to change.
 
 3. Why is it important to review and test AI-generated code instead of trusting it as-is?
 
+   All three versions of the AI code compiled and looked reasonable, but the first one solved the wrong problem and the second one crashed on an empty array. The AI does not know the full requirements unless you give them, and it does not warn you about edge cases it skipped. Without testing, I would have submitted code that seemed fine but was wrong.
+
 4. How did Git commits help you track your progress across iterations?
 
+   Each commit saved one iteration, so the GitHub history shows how the code changed from the sum version, to the largest-value version, to the final version. I can compare any two commits to see exactly what changed, and if a new AI version made things worse, I could go back to the previous one.
