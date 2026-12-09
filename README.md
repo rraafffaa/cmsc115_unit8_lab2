@@ -1,16 +1,16 @@
 # CMSC 115 – Unit 8 Lab 2: AI, JUnit, and Git
 
-**GitHub Repository URL:** 
+**GitHub Repository URL:** https://github.com/rraafffaa/cmsc115_unit8_lab2
 
 **Student Name:** Rafeal Girma
 
 ---
 
 ## Iteration 1
-- **What the AI code does:**
-- **Which tests passed or failed:**
-- **What surprised you:**
-- **Commit message used:**
+- **What the AI code does:** Because the prompt only gave the method name and signature, the AI had to guess what "findResult" should do. It wrote a loop that adds up every value in the array and returns the sum.
+- **Which tests passed or failed:** 1 of 6 passed. Only `singleElement` passed (the sum of one number is that number). `largestInMixedArray`, `largestAtEnd`, `allNegativeNumbers`, `duplicateLargest`, and `emptyArrayReturnsMinValue` failed. For example, `{3, 9, 2, 7}` returned 21 instead of 9, and the empty array returned 0 instead of `Integer.MIN_VALUE`.
+- **What surprised you:** The AI produced clean code that compiles and looks reasonable, but it solved a completely different problem. It did not ask what "result" meant; it just picked something. One test even passed by coincidence, which shows a passing test does not prove the code is correct.
+- **Commit message used:** Iteration 1: AI-generated implementation
 
 ## Iteration 2
 - **What changed:**

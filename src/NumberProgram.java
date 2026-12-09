@@ -1,8 +1,12 @@
 public class NumberProgram {
 
+    // Returns the sum of all values in the array.
     public static int findResult(int[] values) {
-        // TODO: implement
-        return 0;
+        int result = 0;
+        for (int value : values) {
+            result += value;
+        }
+        return result;
     }
 
     public static void main(String[] args) {
