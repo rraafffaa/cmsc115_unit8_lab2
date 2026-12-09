@@ -1,12 +1,14 @@
 public class NumberProgram {
 
-    // Returns the sum of all values in the array.
+    // Returns the largest integer in the array.
     public static int findResult(int[] values) {
-        int result = 0;
-        for (int value : values) {
-            result += value;
+        int max = values[0];
+        for (int i = 1; i < values.length; i++) {
+            if (values[i] > max) {
+                max = values[i];
+            }
         }
-        return result;
+        return max;
     }
 
     public static void main(String[] args) {
